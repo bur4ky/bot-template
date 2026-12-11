@@ -38,9 +38,7 @@ Example:
 
 ```ts
 defineCommand({
-  data: new SlashCommandBuilder()
-    .setName('ping')
-    .addStringOption((o) => o.setName('target').setAutocomplete(true)),
+  data: new SlashCommandBuilder().setName('ping'),
   config: {
     category: 'bot'
   },
@@ -72,7 +70,7 @@ Each command's `run()` and `autocomplete()` receives a `t` function already scop
 ```ts
 run: async ({ interaction, t }) => {
   return sendSuccess(interaction, t('ping.pong'));
-}
+};
 ```
 
 ### Command Data

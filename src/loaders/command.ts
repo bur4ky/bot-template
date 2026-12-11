@@ -119,8 +119,7 @@ export async function loadCommands(registerToDiscord = false) {
 
     const devGuildId = config.guilds.dev.id;
     if (devGuildId && adminCommands.length) {
-      const route = Routes.applicationGuildCommands(clientId, devGuildId);
-      await rest.put(route, { body: adminCommands });
+      await rest.put(Routes.applicationGuildCommands(clientId, devGuildId), { body: adminCommands });
       logger.info({ scope: 'guild', guildId: devGuildId }, 'Registered application commands');
     }
   }

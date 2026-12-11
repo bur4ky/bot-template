@@ -1,4 +1,4 @@
-import { ActivityType, Client, Events, GatewayIntentBits, PresenceUpdateStatus } from 'discord.js';
+import { ActivityType, Client, Events, PresenceUpdateStatus } from 'discord.js';
 import i18next from 'i18next';
 import { loadCommands } from '@/loaders/command';
 import { loadEvents } from '@/loaders/event';
@@ -14,7 +14,7 @@ process.on('uncaughtException', handleError('Uncaught exception'));
 process.on('warning', (err) => logger.warn({ err }));
 
 const client = new Client({
-  intents: [GatewayIntentBits.Guilds],
+  intents: [],
   presence: {
     activities: [
       {
